@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#C62828">
+  <meta name="description" content="Gota de Vida: app para fomentar la donación de sangre en Paraguay.">
+  <title>Gota de Vida</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+  <symbol id="i-grupos" viewBox="0 0 24 24"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></symbol>
+  <symbol id="i-megafono" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="i-entrada" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+  <symbol id="i-estrella" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-ayuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-compartir" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></symbol>
+  <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+</svg>
+  <header class="topbar">
+    <svg class="logo"><use href="#i-drop"/></svg>
+    <h1>Gota de Vida</h1>
+  </header>
+
+  <main>
+    <!-- ===== INICIO ===== -->
+    <section id="inicio" class="vista activa">
+      <div class="hero">
+        <h2>Una donación puede salvar hasta <strong>3 vidas</strong></h2>
+        <p>En Paraguay se necesitan donantes todos los días y casi la mitad de las donaciones todavía son de reposición, cuando un familiar ya está internado. ¡Hacete donante voluntario!</p>
+        <button class="btn" data-ir="apto">¿Puedo donar? Hacé el test</button>
+      </div>
+
+      <div class="tarjeta" id="recordatorio">
+        <h3 class="con-ico"><svg class="ico"><use href="#i-calendario"/></svg>Mi próxima donación</h3>
+        <p id="estadoDonacion">Todavía no registraste ninguna donación.</p>
+        <label for="fechaDonacion">Fecha de mi última donación:</label>
+        <input type="date" id="fechaDonacion">
+        <label for="sexo">Sexo (define el intervalo):</label>
+        <select id="sexo">
+          <option value="H">Hombre (cada 3 meses)</option>
+          <option value="M">Mujer (cada 4 meses)</option>
+        </select>
+        <button class="btn secundario" id="guardarFecha">Guardar</button>
+      </div>
+
+      <div class="grid-accesos">
+        <button class="acceso" data-ir="compat"><svg class="ico"><use href="#i-grupos"/></svg><span>Compatibilidad</span></button>
+        <button class="acceso" data-ir="pedido"><svg class="ico"><use href="#i-megafono"/></svg><span>Pedir sangre</span></button>
+        <button class="acceso" data-ir="info"><svg class="ico"><use href="#i-info"/></svg><span>Mitos y datos</span></button>
+      </div>
+    </section>
+
+    <!-- ===== TEST DE APTITUD ===== -->
+    <section id="apto" class="vista">
+      <h2>¿Puedo donar sangre?</h2>
+      <p class="ayuda">Respondé con sinceridad. Es una orientación; el banco de sangre hace la evaluación final.</p>
+      <form id="formApto">
+        <div class="pregunta"><span>¿Tenés entre 18 y 65 años?</span><div class="sino"><label><input type="radio" name="q1" value="si" required> Sí</label><label><input type="radio" name="q1" value="no"> No</label></div></div>
+        <div class="pregunta"><span>¿Pesás más de 50 kg?</span><div class="sino"><label><input type="radio" name="q2" value="si" required> Sí</label><label><input type="radio" name="q2" value="no"> No</label></div></div>
+        <div class="pregunta"><span>¿Te sentís bien de salud hoy?</span><div class="sino"><label><input type="radio" name="q3" value="si" required> Sí</label><label><input type="radio" name="q3" value="no"> No</label></div></div>
+        <div class="pregunta"><span>¿Te hiciste un tatuaje o piercing en los últimos 6 meses?</span><div class="sino"><label><input type="radio" name="q4" value="no" required> No</label><label><input type="radio" name="q4" value="si"> Sí</label></div></div>
+        <div class="pregunta"><span>¿Tuviste fiebre, dengue o una infección en el último mes?</span><div class="sino"><label><input type="radio" name="q5" value="no" required> No</label><label><input type="radio" name="q5" value="si"> Sí</label></div></div>
+        <div class="pregunta"><span>¿Estás embarazada o en período de lactancia?</span><div class="sino"><label><input type="radio" name="q6" value="no" required> No / No aplica</label><label><input type="radio" name="q6" value="si"> Sí</label></div></div>
+        <button type="submit" class="btn">Ver resultado</button>
+      </form>
+      <div id="resultadoApto" class="resultado oculto"></div>
+    </section>
+
+    <!-- ===== COMPATIBILIDAD ===== -->
+    <section id="compat" class="vista">
+      <h2>Compatibilidad sanguínea</h2>
+      <p class="ayuda">Elegí tu grupo sanguíneo:</p>
+      <div class="grupos" id="grupos"></div>
+      <div id="resultadoCompat" class="tarjeta oculto"></div>
+    </section>
+
+    <!-- ===== PEDIDO DE SANGRE ===== -->
+    <section id="pedido" class="vista">
+      <h2>Generar pedido de sangre</h2>
+      <p class="ayuda">Completá los datos y compartilo por WhatsApp con tus contactos.</p>
+      <form id="formPedido">
+        <label>Nombre del paciente<input type="text" id="paciente" required></label>
+        <label>Grupo sanguíneo necesario
+          <select id="grupoPedido" required></select>
+        </label>
+        <label>Hospital o sanatorio<input type="text" id="hospital" required></label>
+        <label>Cantidad de donantes<input type="number" id="cantidad" min="1" value="3" required></label>
+        <label>Teléfono de contacto<input type="tel" id="contacto" required></label>
+        <button type="submit" class="btn">Generar mensaje</button>
+      </form>
+      <div id="vistaPedido" class="tarjeta oculto">
+        <pre id="textoPedido"></pre>
+        <a id="btnWhatsapp" class="btn whatsapp" target="_blank" rel="noopener"><svg class="ico"><use href="#i-compartir"/></svg>Compartir por WhatsApp</a>
+        <button class="btn secundario" id="btnCopiar"><svg class="ico"><use href="#i-copiar"/></svg>Copiar texto</button>
+      </div>
+    </section>
+
+    <!-- ===== INFO ===== -->
+    <section id="info" class="vista">
+      <h2>Mitos y verdades</h2>
+      <div id="listaMitos"></div>
+      <div class="tarjeta">
+        <h3>Antes de donar</h3>
+        <ul>
+          <li>Dormí bien la noche anterior.</li>
+          <li>No hace falta ir en ayunas: comé algo liviano.</li>
+          <li>Llevá tu cédula de identidad.</li>
+          <li>Tomá abundante líquido antes y después.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <nav class="navbar">
+    <button data-ir="inicio" class="activo"><svg class="ico"><use href="#i-home"/></svg><span>Inicio</span></button>
+    <button data-ir="apto"><svg class="ico"><use href="#i-check"/></svg><span>¿Puedo?</span></button>
+    <button data-ir="compat"><svg class="ico"><use href="#i-grupos"/></svg><span>Grupos</span></button>
+    <button data-ir="pedido"><svg class="ico"><use href="#i-megafono"/></svg><span>Pedido</span></button>
+    <button data-ir="info"><svg class="ico"><use href="#i-info"/></svg><span>Info</span></button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
