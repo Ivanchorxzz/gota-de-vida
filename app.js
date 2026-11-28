@@ -1,4 +1,4 @@
-// ===== Gota de Vida - lógica de la app =====
+// logica de app
 const GRUPOS = ["O-", "O+", "A-", "A+", "B-", "B+", "AB-", "AB+"];
 
 // A quién puede donar cada grupo (glóbulos rojos)
@@ -22,7 +22,7 @@ const MITOS = [
   ["Una sola donación ayuda a varias personas.", "Verdadero. Se separa en glóbulos rojos, plasma y plaquetas."],
 ];
 
-// ---------- Navegación ----------
+// Navegación 
 function irA(id) {
   document.querySelectorAll(".vista").forEach(v => v.classList.toggle("activa", v.id === id));
   document.querySelectorAll(".navbar button").forEach(b => b.classList.toggle("activo", b.dataset.ir === id));
@@ -30,11 +30,11 @@ function irA(id) {
 }
 document.querySelectorAll("[data-ir]").forEach(b => b.addEventListener("click", () => irA(b.dataset.ir)));
 
-// ---------- Almacenamiento seguro ----------
+// Almacenamiento
 const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const leer = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 
-// ---------- Recordatorio de donación ----------
+// Recordatorio de donación 
 function mostrarEstadoDonacion() {
   const datos = leer("donacion");
   const p = document.getElementById("estadoDonacion");
@@ -56,7 +56,7 @@ document.getElementById("guardarFecha").addEventListener("click", () => {
   mostrarEstadoDonacion();
 });
 
-// ---------- Test de aptitud ----------
+// Test de aptitud 
 document.getElementById("formApto").addEventListener("submit", e => {
   e.preventDefault();
   const f = new FormData(e.target);
@@ -75,7 +75,7 @@ document.getElementById("formApto").addEventListener("submit", e => {
   r.scrollIntoView({ behavior: "smooth" });
 });
 
-// ---------- Compatibilidad ----------
+//  Compatibilidad 
 const cont = document.getElementById("grupos");
 GRUPOS.forEach(g => {
   const b = document.createElement("button");
@@ -96,7 +96,7 @@ GRUPOS.forEach(g => {
   cont.appendChild(b);
 });
 
-// ---------- Pedido de sangre ----------
+// Pedido de sangre 
 const sel = document.getElementById("grupoPedido");
 ["Cualquier grupo", ...GRUPOS].forEach(g => sel.add(new Option(g, g)));
 document.getElementById("formPedido").addEventListener("submit", e => {
@@ -124,11 +124,11 @@ document.getElementById("btnCopiar").addEventListener("click", async () => {
   catch (e) { alert("No se pudo copiar. Seleccioná el texto manualmente."); }
 });
 
-// ---------- Mitos ----------
+// Mitos 
 document.getElementById("listaMitos").innerHTML = MITOS.map(([m, r]) =>
   `<details class="mito"><summary><svg class="ico"><use href="#i-ayuda"/></svg>${m}</summary><p>${r}</p></details>`).join("");
 
-// ---------- Inicio ----------
+// Inicio 
 mostrarEstadoDonacion();
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
